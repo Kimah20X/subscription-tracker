@@ -79,10 +79,10 @@ Use **Postman** or **Thunder Client** to test your API endpoints.
 
 **Example Routes**
 
-- POST  `/api/v1/auth/register` | Register a new user |
-- POST  `/api/v1/auth/login` | Log in a user |
-- GET  `/api/v1/subscriptions` | Get all subscriptions |
-- POST  `/api/v1/subscriptions` | Add a new subscription |
++ POST  `/api/v1/auth/register` | Register a new user |
++ POST  `/api/v1/auth/login` | Log in a user |
++ GET  `/api/v1/subscriptions` | Get all subscriptions |
++ POST  `/api/v1/subscriptions` | Add a new subscription |
 
 ---
 
