@@ -1,19 +1,20 @@
-import { Arcjet, Shield, DetectBot, TokenBucket } from '@arcjet/node';
-import { ARCJET_KEY } from './env.js';
+import arcjet, { shield, detectBot, tokenBucket } from "@arcjet/node";
+import { ARCJET_KEY } from './env.js'
 
-const aj = new Arcjet({
+const aj = arcjet({
   key: ARCJET_KEY,
+  characteristics: ["ip.src"],
   rules: [
-    Shield(),
-    DetectBot({
-      mode: 'LIVE',
-      allow: ['SEARCH_ENGINE'],
+    shield({ mode: "LIVE" }),
+    detectBot({
+      mode: "LIVE",
+      allow: [ "CATEGORY:SEARCH_ENGINE" ],
     }),
-    TokenBucket({
-      mode: 'LIVE',
-      refillRate: 5,
-      interval: 10,
-      capacity: 10,
+    tokenBucket({
+      mode: "LIVE",
+      refillRate: 5, // Refill 5 tokens per interval
+      interval: 10, // Refill every 10 seconds
+      capacity: 10, // Bucket capacity of 10 tokens
     }),
   ],
 });

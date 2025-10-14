@@ -1,55 +1,49 @@
 import mongoose from 'mongoose';
-import dayjs from 'dayjs';
-import add from 'dayjs/plugin/add.js'; // Import for .add() functionality
-dayjs.extend(add);
 
 const subscriptionSchema = new mongoose.Schema({
   name: {
     type: String,
     required: [true, 'Subscription name is required'],
     trim: true,
-    minlength: [2, 'Name must be at least 2 characters'],
-    maxlength: [100, 'Name cannot exceed 100 characters'],
+    minLength: 2,
+    maxLength: 100,
   },
   price: {
     type: Number,
     required: [true, 'Subscription price is required'],
-    min: [0, 'Price must be greater than zero'],
+    min: [0, 'Price must be greater than 0']
   },
   currency: {
     type: String,
     enum: ['USD', 'EUR', 'GBP'],
-    default: 'USD',
+    default: 'USD'
   },
   frequency: {
     type: String,
     enum: ['daily', 'weekly', 'monthly', 'yearly'],
-    required: [true, 'Subscription frequency is required'],
   },
   category: {
     type: String,
-    enum: ['sports', 'news', 'entertainment', 'lifestyle', 'technology', 'finance'],
-    required: [true, 'Subscription category is required'],
+    enum: ['sports', 'news', 'entertainment', 'lifestyle', 'technology', 'finance', 'politics', 'other'],
+    required: true,
   },
   paymentMethod: {
     type: String,
-    required: [true, 'Payment method is required'],
+    required: true,
     trim: true,
   },
   status: {
     type: String,
     enum: ['active', 'cancelled', 'expired'],
-    default: 'active',
+    default: 'active'
   },
   startDate: {
     type: Date,
-    required: [true, 'Start date is required'],
+    required: true,
     validate: {
-      validator: function (value) {
-        return value <= new Date();
-      },
+      validator: (value) => value <= new Date(),
       message: 'Start date must be in the past',
-    },
+    }
   },
   renewalDate: {
     type: Date,
@@ -58,30 +52,36 @@ const subscriptionSchema = new mongoose.Schema({
         return value > this.startDate;
       },
       message: 'Renewal date must be after the start date',
-    },
+    }
   },
   user: {
     type: mongoose.Schema.Types.ObjectId,
     ref: 'User',
-    required: [true, 'User is required'],
+    required: true,
     index: true,
-  },
+  }
 }, { timestamps: true });
 
+
+// Auto-calculate renewal date if missing.
 subscriptionSchema.pre('save', function (next) {
-  if (!this.renewalDate) {
+  if(!this.renewalDate) {
     const renewalPeriods = {
       daily: 1,
       weekly: 7,
       monthly: 30,
       yearly: 365,
     };
-    this.renewalDate = dayjs(this.startDate).add(renewalPeriods[this.frequency], 'day');
+
+    this.renewalDate = new Date(this.startDate);
+    this.renewalDate.setDate(this.renewalDate.getDate() + renewalPeriods[this.frequency]);
   }
 
-  if (dayjs(this.renewalDate).isBefore(dayjs())) {
+  // Auto-update the status if renewal date has passed
+  if (this.renewalDate < new Date()) {
     this.status = 'expired';
   }
+
   next();
 });
 

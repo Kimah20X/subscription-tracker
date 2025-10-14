@@ -1,22 +1,26 @@
 import { Router } from 'express';
-import authorize from '../middlewares/auth.middleware.js';
+import authorize from '../middlewares/auth.middleware.js'
 import {
   createSubscription,
   getUserSubscriptions,
-  getSubscriptions, // Assumed, for all subscriptions
-  getSubscription,  // Assumed, for single subscription
-  // Add other subscription controllers here (update, delete, cancel, upcoming)
-} from '../controllers/subscription.controller.js';
+} from '../controllers/subscription.controller.js'
 
 const subscriptionRouter = Router();
 
-subscriptionRouter.get('/', authorize, getSubscriptions); // Assumed to be protected
-subscriptionRouter.get('/:id', authorize, getSubscription); // Assumed to be protected
+subscriptionRouter.get('/', (req, res) => res.send({ title: 'GET all subscriptions' }));
+
+subscriptionRouter.get('/:id', (req, res) => res.send({ title: 'GET subscription details' }));
+
 subscriptionRouter.post('/', authorize, createSubscription);
-subscriptionRouter.put('/:id', (req, res) => res.send({ title: 'Update a Subscription' }));
-subscriptionRouter.delete('/:id', (req, res) => res.send({ title: 'Delete a Subscription' }));
+
+subscriptionRouter.put('/:id', (req, res) => res.send({ title: 'UPDATE subscription' }));
+
+subscriptionRouter.delete('/:id', (req, res) => res.send({ title: 'DELETE subscription' }));
+
 subscriptionRouter.get('/user/:id', authorize, getUserSubscriptions);
-subscriptionRouter.put('/:id/cancel', (req, res) => res.send({ title: 'Cancel Subscription' }));
-subscriptionRouter.get('/upcoming-renewals', (req, res) => res.send({ title: 'Get Upcoming Renewals' }));
+
+subscriptionRouter.put('/:id/cancel', (req, res) => res.send({ title: 'CANCEL subscription' }));
+
+subscriptionRouter.get('/upcoming-renewals', (req, res) => res.send({ title: 'GET upcoming renewals' }));
 
 export default subscriptionRouter;

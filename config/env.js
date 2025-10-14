@@ -1,18 +1,12 @@
-import dotenv from 'dotenv';
+import { config } from 'dotenv';
 
-dotenv.config({
-  path: `./.env.${process.env.NODE_ENV || 'development'}.local`,
-});
+config({ path: `.env.${process.env.NODE_ENV || 'development'}.local` });
 
-export const PORT = process.env.PORT;
-export const NODE_ENV = process.env.NODE_ENV;
-export const DB_URI = process.env.DB_URI;
-export const JWT_SECRET = process.env.JWT_SECRET;
-export const JWT_EXPIRES_IN = process.env.JWT_EXPIRES_IN;
-export const ARCJET_KEY = process.env.ARCJET_KEY;
-export const QSTASH_URL = process.env.QSTASH_URL;
-export const QSTASH_TOKEN = process.env.QSTASH_TOKEN;
-export const QSTASH_CURRENT_SIGNING_KEY = process.env.QSTASH_CURRENT_SIGNING_KEY;
-export const QSTASH_NEXT_SIGNING_KEY = process.env.QSTASH_NEXT_SIGNING_KEY;
-export const SERVER_URL = process.env.SERVER_URL;
-export const EMAIL_PASSWORD = process.env.EMAIL_PASSWORD;
+export const {
+  PORT, NODE_ENV, SERVER_URL,
+  DB_URI,
+  JWT_SECRET, JWT_EXPIRES_IN,
+  ARCJET_ENV, ARCJET_KEY,
+  QSTASH_TOKEN, QSTASH_URL,
+  EMAIL_PASSWORD,
+} = process.env;
